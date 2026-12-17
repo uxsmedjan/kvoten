@@ -8,15 +8,10 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
         center.requestAuthorization(options: [.alert, .sound]) { _, _ in }
     }
 
-    func send(_ event: Alerts.Event, provider: Provider) {
+    func sendReset(_ limits: [Limit], provider: Provider) {
         let content = UNMutableNotificationContent()
         content.title = provider.title
-        switch event {
-        case .warning(let limit):
-            content.body = String(localized: "\(limit.title): \(limit.percentText) used")
-        case .reset:
-            content.body = String(localized: "A limit has reset.")
-        }
+        content.body = String(localized: "Reset: \(limits.map(\.title).joined(separator: ", "))")
         content.sound = .default
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil))
     }

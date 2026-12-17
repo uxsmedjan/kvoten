@@ -70,15 +70,31 @@ private func date(_ text: String) -> Date { try! Date(text, strategy: .iso8601) 
     ])
 }
 
-@Test func alertsFireOncePerWindow() {
+@Test func alertsFireOncePerReset() {
     let now = date("2026-12-17T12:00:00Z"), reset = now.addingTimeInterval(3600)
-    func limit(_ used: Double, _ reset: Date) -> Limit { Limit(period: .session, usedPercent: used, resetsAt: reset) }
-    var alerts = Alerts()
-    #expect(alerts.update([limit(79, reset)], provider: .claude, now: now) == [])
-    #expect(alerts.update([limit(81, reset)], provider: .claude, now: now) == [.warning(limit(81, reset))])
-    #expect(alerts.update([limit(90, reset)], provider: .claude, now: now) == [])
-    #expect(alerts.update([limit(78, reset)], provider: .claude, now: now) == [])
     let later = reset.addingTimeInterval(60), next = reset.addingTimeInterval(18000)
-    #expect(alerts.update([limit(2, next)], provider: .claude, now: later) == [.reset(key: "session")])
-    #expect(alerts.update([limit(85, next)], provider: .claude, now: later) == [.warning(limit(85, next))])
+    func limit(_ used: Double, _ reset: Date?) -> Limit { Limit(period: .session, usedPercent: used, resetsAt: reset) }
+    var alerts = Alerts()
+    func update(_ limit: Limit, _ now: Date) -> [Limit] { alerts.update([limit], provider: .claude, now: now) }
+    #expect(update(limit(30, reset), now) == [])
+    #expect(update(limit(100, reset), now) == [])
+    #expect(update(limit(98, reset), now) == [])
+    // The tool still reports the old window.
+    #expect(update(limit(98, reset), later) == [])
+    #expect(update(limit(2, next), later) == [limit(2, next)])
+    #expect(update(limit(2, next), later) == [])
+    // The window ended and no new one has started.
+    #expect(update(limit(0, nil), next) == [limit(0, nil)])
+    // An unused limit stays quiet.
+    #expect(update(limit(0, next.addingTimeInterval(18000)), next) == [])
+}
+
+@Test func alertsCatchEarlyResets() {
+    let now = date("2026-12-17T12:00:00Z"), reset = now.addingTimeInterval(86400)
+    func limit(_ used: Double, _ reset: Date?) -> Limit { Limit(period: .weekly, usedPercent: used, resetsAt: reset) }
+    for new in [limit(0, reset), limit(0, nil), limit(30, reset.addingTimeInterval(86400))] {
+        var alerts = Alerts()
+        #expect(alerts.update([limit(50, reset)], provider: .codex, now: now) == [])
+        #expect(alerts.update([new], provider: .codex, now: now) == [new])
+    }
 }
