@@ -1,5 +1,6 @@
 #!/bin/zsh
 # Tests the code and builds build/Kvotvakt.app, signed ad hoc for this Mac.
+# With --install, also copies the app to /Applications and starts it.
 set -eu
 cd -- "${0:A:h}"
 
@@ -19,3 +20,11 @@ cp -R Resources/*.lproj "$app/Contents/Resources/"
 codesign --force --sign - "$app"
 codesign --verify --strict --deep "$app"
 echo "Built $PWD/$app"
+
+if [[ "${1:-}" == "--install" ]]; then
+    pkill -f "^/Applications/Kvotvakt.app/" && sleep 1 || true
+    rm -rf /Applications/Kvotvakt.app
+    ditto "$app" /Applications/Kvotvakt.app
+    open /Applications/Kvotvakt.app
+    echo "Installed /Applications/Kvotvakt.app"
+fi
