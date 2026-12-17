@@ -1,39 +1,30 @@
 import Foundation
 
-/// Decides when to notify: once when a limit reaches the warning threshold, and once when it resets.
+/// Decides when to notify: once each time a limit that was in use resets.
 public struct Alerts: Codable, Equatable, Sendable {
-    public enum Event: Equatable, Sendable {
-        case warning(Limit)
-        case reset(key: String)
+    private struct Seen: Codable, Equatable {
+        var usedPercent: Double
+        var resetsAt: Date?
     }
-
-    private struct Announced: Codable, Equatable { var resetsAt: Date? }
-    private var announced: [String: Announced] = [:]
+    private var seen: [String: Seen] = [:]
 
     public init() {}
 
-    public mutating func update(_ limits: [Limit], provider: Provider, now: Date) -> [Event] {
-        var events = [Event]()
-        let prefix = provider.rawValue + "/"
-        for limit in limits {
-            let key = prefix + limit.key
-            if let previous = announced[key] {
-                let due = previous.resetsAt.map { $0 <= now } ?? false
-                let moved = previous.resetsAt.flatMap { old in limit.resetsAt.map { $0.timeIntervalSince(old) > 3600 } } ?? false
-                // A small dip below the threshold isn't a reset.
-                let dropped = limit.usedPercent < Limit.warningThreshold / 2
-                if limit.isWarning {
-                    if moved { announced[key] = nil }
-                } else if due || moved || dropped {
-                    announced[key] = nil
-                    events.append(.reset(key: limit.key))
-                }
+    /// Returns the limits that have reset since the previous reading.
+    public mutating func update(_ limits: [Limit], provider: Provider, now: Date) -> [Limit] {
+        limits.filter { limit in
+            let key = provider.rawValue + "/" + limit.key
+            let previous = seen.updateValue(Seen(usedPercent: limit.usedPercent, resetsAt: limit.resetsAt), forKey: key)
+            // Nothing to announce when the limit was unused.
+            guard let previous, previous.usedPercent >= 1 else { return false }
+            if let old = previous.resetsAt {
+                let moved = limit.resetsAt.map { $0.timeIntervalSince(old) > 3600 }
+                // A tool can report the old window for a while after it is due.
+                if old <= now, moved ?? true { return true }
+                if moved == true, limit.usedPercent < previous.usedPercent { return true }
             }
-            if limit.isWarning && announced[key] == nil {
-                announced[key] = Announced(resetsAt: limit.resetsAt)
-                events.append(.warning(limit))
-            }
+            // Catches a reset without a new date. A small dip isn't a reset.
+            return limit.usedPercent < previous.usedPercent / 2 && previous.usedPercent - limit.usedPercent >= 10
         }
-        return events
     }
 }

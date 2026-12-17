@@ -27,7 +27,7 @@
 
 - **Every limit in one place.** Session and weekly limits, with the time left until each one resets.
 - **A meter per tool in the menu bar.** Each meter shows the limit closest to running out.
-- **Notifications** when a limit reaches 80% and when it resets.
+- **Notifications** when a limit you have used resets.
 - **Only the tools you use.** Turn any tool off in Settings, and Kvoten stops reading it.
 - **No logins or API keys.** The tools report their own limits, so Kvoten never reads your credentials.
 - **Native and small.** SwiftUI with no third-party packages, and Liquid Glass controls on macOS 26 and later.

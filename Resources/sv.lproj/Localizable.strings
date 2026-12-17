@@ -31,6 +31,5 @@
 "No plan limits reported. If you're signed out, run:" = "Inga plangränser rapporterades. Om du är utloggad, kör:";
 "Update Antigravity CLI to 1.5.22 or later." = "Uppdatera Antigravity CLI till 1.5.22 eller senare.";
 "Couldn't read usage." = "Det gick inte att läsa användningen.";
-"%@: %@ used" = "%1$@: %2$@ använt";
-"A limit has reset." = "En gräns har återställts.";
+"Reset: %@" = "Återställt: %@";
 "Kvoten, highest limit %lld %% used" = "Kvoten, högsta gräns %lld %% använd";

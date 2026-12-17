@@ -122,7 +122,8 @@ final class Model {
     }
 
     private func notify(_ provider: Provider, _ limits: [Limit]) {
-        for event in alerts.update(limits, provider: provider, now: Date()) { notifier.send(event, provider: provider) }
+        let reset = alerts.update(limits, provider: provider, now: Date())
+        if !reset.isEmpty { notifier.sendReset(reset, provider: provider) }
         UserDefaults.standard.set(try? JSONEncoder().encode(alerts), forKey: "alerts")
     }
 }
