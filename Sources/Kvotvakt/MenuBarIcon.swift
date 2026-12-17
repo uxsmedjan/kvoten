@@ -1,30 +1,28 @@
 import AppKit
-import KvotvaktCore
 
 enum MenuBarIcon {
-    private static let height = 15.0, barHeight = 11.0, barWidth = 3.5, spacing = 2.5
+    private static let width = 18.0, height = 14.0, spacing = 2.5
 
-    /// One bar per tool. A dot above a bar marks a limit at the warning threshold.
+    /// One horizontal meter per tool, in the same order as the panel.
     /// The image stays a template so macOS can tint it for any menu bar background.
     static func image(for levels: [Double?]) -> NSImage {
         guard !levels.isEmpty else {
             return NSImage(systemSymbolName: "gauge.with.dots.needle.50percent", accessibilityDescription: "Kvotvakt")!
         }
-        let width = Double(levels.count) * (barWidth + spacing) - spacing
-        let image = NSImage(size: NSSize(width: width, height: height), flipped: false) { _ in
+        let count = Double(levels.count)
+        let meterHeight = min((height - spacing * (count - 1)) / count, 5)
+        let bottom = (height - meterHeight * count - spacing * (count - 1)) / 2
+        let image = NSImage(size: NSSize(width: width, height: height), flipped: true) { _ in
             for (index, level) in levels.enumerated() {
-                let x = Double(index) * (barWidth + spacing)
-                let slot = NSRect(x: x, y: 0, width: barWidth, height: barHeight)
+                let y = bottom + Double(index) * (meterHeight + spacing)
+                let track = NSRect(x: 0, y: y, width: width, height: meterHeight)
                 NSGraphicsContext.saveGraphicsState()
-                NSBezierPath(roundedRect: slot, xRadius: barWidth / 2, yRadius: barWidth / 2).addClip()
+                NSBezierPath(roundedRect: track, xRadius: meterHeight / 2, yRadius: meterHeight / 2).addClip()
                 NSColor.black.withAlphaComponent(level == nil ? 0.15 : 0.3).setFill()
-                slot.fill()
+                track.fill()
                 NSColor.black.setFill()
-                NSRect(x: x, y: 0, width: barWidth, height: barHeight * (level ?? 0) / 100).fill()
+                NSRect(x: 0, y: y, width: width * (level ?? 0) / 100, height: meterHeight).fill()
                 NSGraphicsContext.restoreGraphicsState()
-                if let level, level >= Limit.warningThreshold {
-                    NSBezierPath(ovalIn: NSRect(x: x + 0.25, y: barHeight + 1, width: 3, height: 3)).fill()
-                }
             }
             return true
         }

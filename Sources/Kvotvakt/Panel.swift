@@ -65,7 +65,7 @@ private struct SettingsCard: View {
                     let installed = model.installed.contains(provider)
                     row(isOn: Binding(get: { installed && !model.disabled.contains(provider) },
                                       set: { model.setEnabled(provider, $0) })) {
-                        Label(provider.title, systemImage: provider.symbol)
+                        Text(provider.title)
                         if !installed { Text("Not installed").font(.caption).foregroundStyle(.secondary) }
                     }
                     .disabled(!installed)
@@ -104,7 +104,7 @@ private struct ProviderCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 7) {
             HStack {
-                Label(provider.title, systemImage: provider.symbol).fontWeight(.semibold)
+                Text(provider.title).fontWeight(.semibold)
                 Spacer()
                 if status.reading != nil {
                     Text(provider.hasLimits ? "Resets in" : "Local use").font(.caption).foregroundStyle(.secondary)

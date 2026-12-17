@@ -33,15 +33,6 @@ extension Usage {
 }
 
 extension Provider {
-    var symbol: String {
-        switch self {
-        case .claude: "asterisk"
-        case .codex: "terminal"
-        case .antigravity: "paperplane"
-        case .opencode: "chevron.left.forwardslash.chevron.right"
-        }
-    }
-
     func explanation(_ error: ReadError) -> String {
         switch error {
         case .notInstalled: String(localized: "Not installed.")
