@@ -2,11 +2,11 @@
 import PackageDescription
 
 let package = Package(
-    name: "Kvotvakt",
+    name: "Kvoten",
     platforms: [.macOS(.v14)],
     targets: [
-        .target(name: "KvotvaktCore", linkerSettings: [.linkedLibrary("sqlite3")]),
-        .executableTarget(name: "Kvotvakt", dependencies: ["KvotvaktCore"]),
-        .testTarget(name: "KvotvaktCoreTests", dependencies: ["KvotvaktCore"]),
+        .target(name: "KvotenCore", linkerSettings: [.linkedLibrary("sqlite3")]),
+        .executableTarget(name: "Kvoten", dependencies: ["KvotenCore"]),
+        .testTarget(name: "KvotenCoreTests", dependencies: ["KvotenCore"]),
     ]
 )

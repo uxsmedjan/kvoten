@@ -7,7 +7,7 @@ enum MenuBarIcon {
     /// The image stays a template so macOS can tint it for any menu bar background.
     static func image(for levels: [Double?]) -> NSImage {
         guard !levels.isEmpty else {
-            return NSImage(systemSymbolName: "gauge.with.dots.needle.50percent", accessibilityDescription: "Kvotvakt")!
+            return NSImage(systemSymbolName: "gauge.with.dots.needle.50percent", accessibilityDescription: "Kvoten")!
         }
         let count = Double(levels.count)
         let meterHeight = min((height - spacing * (count - 1)) / count, 5)
@@ -28,7 +28,7 @@ enum MenuBarIcon {
         }
         image.isTemplate = true
         let highest = levels.compactMap { $0 }.max()
-        image.accessibilityDescription = highest.map { String(localized: "Kvotvakt, highest limit \(Int($0.rounded())) % used") } ?? "Kvotvakt"
+        image.accessibilityDescription = highest.map { String(localized: "Kvoten, highest limit \(Int($0.rounded())) % used") } ?? "Kvoten"
         return image
     }
 }

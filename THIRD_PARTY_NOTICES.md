@@ -10,7 +10,7 @@ to third-party marks. The repository includes no vendor logos.
 
 ## tinytoken
 
-The way Kvotvakt reads Claude Code and Codex limits is adapted from
+The way Kvoten reads Claude Code and Codex limits is adapted from
 [tinytoken](https://github.com/junetic/tinytoken), used under this license:
 
 > MIT License

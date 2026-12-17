@@ -1,5 +1,5 @@
 import AppKit
-import KvotvaktCore
+import KvotenCore
 import Observation
 import ServiceManagement
 

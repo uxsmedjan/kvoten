@@ -1,4 +1,4 @@
-import KvotvaktCore
+import KvotenCore
 import SwiftUI
 
 struct Panel: View {
@@ -75,11 +75,11 @@ private struct SettingsCard: View {
             VStack(alignment: .leading, spacing: 6) {
                 row(isOn: Binding(get: { model.opensAtLogin }, set: { model.setOpensAtLogin($0) })) { Text("Open at login") }
                 if model.loginItemNeedsApproval {
-                    Text("Allow Kvotvakt in System Settings → General → Login Items.").font(.caption).foregroundStyle(.secondary)
+                    Text("Allow Kvoten in System Settings → General → Login Items.").font(.caption).foregroundStyle(.secondary)
                 }
             }
             .card()
-            Button("Quit Kvotvakt") { NSApp.terminate(nil) }
+            Button("Quit Kvoten") { NSApp.terminate(nil) }
                 .keyboardShortcut("q")
                 .frame(maxWidth: .infinity, alignment: .trailing)
         }

@@ -1,7 +1,7 @@
 import Foundation
 import SQLite3
 import Testing
-@testable import KvotvaktCore
+@testable import KvotenCore
 
 private func date(_ text: String) -> Date { try! Date(text, strategy: .iso8601) }
 

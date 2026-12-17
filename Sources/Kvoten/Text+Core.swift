@@ -1,5 +1,5 @@
 import Foundation
-import KvotvaktCore
+import KvotenCore
 
 extension Limit {
     var periodName: String {

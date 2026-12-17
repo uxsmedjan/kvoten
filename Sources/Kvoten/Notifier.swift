@@ -1,4 +1,4 @@
-import KvotvaktCore
+import KvotenCore
 import UserNotifications
 
 final class Notifier: NSObject, UNUserNotificationCenterDelegate {

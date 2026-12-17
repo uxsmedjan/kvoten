@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct KvotvaktApp: App {
+struct KvotenApp: App {
     @State private var model = Model(demo: CommandLine.arguments.contains("--demo"))
 
     var body: some Scene {

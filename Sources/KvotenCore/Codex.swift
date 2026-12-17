@@ -7,7 +7,7 @@ enum Codex {
         guard let session = CommandLineTool.Session(path, ["app-server"]) else { throw .failed }
         defer { session.stop() }
         let requests = """
-            {"id":1,"method":"initialize","params":{"clientInfo":{"name":"kvotvakt","title":"Kvotvakt","version":"0.1.0"}}}
+            {"id":1,"method":"initialize","params":{"clientInfo":{"name":"kvoten","title":"Kvoten","version":"0.1.0"}}}
             {"method":"initialized"}
             {"id":2,"method":"account/rateLimits/read"}
 

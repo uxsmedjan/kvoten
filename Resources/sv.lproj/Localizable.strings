@@ -7,8 +7,8 @@
 "All tools are turned off in Settings." = "Alla verktyg är avstängda i inställningarna.";
 "Not installed" = "Inte installerat";
 "Open at login" = "Öppna vid inloggning";
-"Allow Kvotvakt in System Settings → General → Login Items." = "Tillåt Kvotvakt i Systeminställningar → Allmänt → Startobjekt.";
-"Quit Kvotvakt" = "Avsluta Kvotvakt";
+"Allow Kvoten in System Settings → General → Login Items." = "Tillåt Kvoten i Systeminställningar → Allmänt → Startobjekt.";
+"Quit Kvoten" = "Avsluta Kvoten";
 "Resets in" = "Återställs om";
 "Local use" = "Lokal användning";
 "Checking…" = "Kontrollerar …";
@@ -33,4 +33,4 @@
 "Couldn't read usage." = "Det gick inte att läsa användningen.";
 "%@: %@ used" = "%1$@: %2$@ använt";
 "A limit has reset." = "En gräns har återställts.";
-"Kvotvakt, highest limit %lld %% used" = "Kvotvakt, högsta gräns %lld %% använd";
+"Kvoten, highest limit %lld %% used" = "Kvoten, högsta gräns %lld %% använd";

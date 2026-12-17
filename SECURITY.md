@@ -9,7 +9,7 @@ OpenCode database. A minimal, synthetic example is preferable.
 
 - The app runs the `claude`, `codex` and `agy` tools it finds in fixed
   folders, such as `/opt/homebrew/bin`. Those tools use their own logins and
-  contact their own services. Kvotvakt never reads the logins.
+  contact their own services. Kvoten never reads the logins.
 - It asks those tools only for usage figures and sends no prompt to a model.
 - It opens OpenCode's SQLite database read-only and extracts message ids,
   times, token counts and recorded costs.
